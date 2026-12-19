@@ -1,0 +1,9 @@
+-- Количество заказов в доставке у каждого курьера, включая нулевые значения.
+SELECT c.login,
+       COUNT(o.id) AS orders_in_delivery
+FROM "Couriers" AS c
+LEFT JOIN "Orders" AS o
+       ON o."courierId" = c.id
+      AND o."inDelivery" = TRUE
+GROUP BY c.id, c.login
+ORDER BY c.login;
